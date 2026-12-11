@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "weekday_demand",
+  "position": {
+    "x": 20,
+    "y": 340,
+    "z": 0,
+    "height": 510,
+    "width": 610,
+    "tabOrder": 340.002
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RentalDays"
+                    }
+                  },
+                  "Property": "Weekday"
+                }
+              },
+              "queryRef": "RentalDays.Weekday",
+              "nativeQueryRef": "Weekday",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RentalDays"
+                    }
+                  },
+                  "Property": "Average daily rentals"
+                }
+              },
+              "queryRef": "RentalDays.Average daily rentals",
+              "nativeQueryRef": "Average daily rentals",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observed average demand by weekday'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

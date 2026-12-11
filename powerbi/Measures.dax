@@ -1,0 +1,9 @@
+Total rentals = SUM('RentalDays'[Rentals])
+
+Observed days = COALESCE(COUNTROWS('RentalDays'), 0)
+
+Average daily rentals = DIVIDE([Total rentals], [Observed days])
+
+Lower-demand days = COALESCE(CALCULATE(COUNTROWS('RentalDays'), 'RentalDays'[LowerDemandDay] = TRUE()), 0)
+
+Training low-demand threshold = 2132.0

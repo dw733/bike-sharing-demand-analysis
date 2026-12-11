@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "metric_3",
+  "position": {
+    "x": 965,
+    "y": 20,
+    "z": 0,
+    "height": 135,
+    "width": 300,
+    "tabOrder": 20.0965
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RentalDays"
+                    }
+                  },
+                  "Property": "Lower-demand days"
+                }
+              },
+              "queryRef": "RentalDays.Lower-demand days",
+              "nativeQueryRef": "Lower-demand days",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lower-demand days'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

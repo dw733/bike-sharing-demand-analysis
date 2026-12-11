@@ -1,0 +1,24 @@
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+import pandas as pd
+spec=importlib.util.spec_from_file_location("bike_analysis",Path(__file__).with_name("analysis.py"));b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
+class BikeTests(unittest.TestCase):
+    def test_forecast_excludes_target_components(self):
+        train=pd.DataFrame({"weekday":[1,1,2],"mnth":[1,2,1],"cnt":[10,20,30],"casual":[5,10,15],"registered":[5,10,15]})
+        test=pd.DataFrame({"weekday":[1,2],"mnth":[1,2],"cnt":[999,999],"casual":[999,999],"registered":[999,999]})
+        result=b.calendar_predict(train,test)
+        test[["cnt","casual","registered"]]=0
+        self.assertEqual(result.tolist(),b.calendar_predict(train,test).tolist())
+        self.assertEqual(result.tolist(),[10,30])
+    def test_source_reconciles_and_dates_are_unique(self):
+        frame=b.read_data(Path(__file__).parent/"data/day.csv")
+        self.assertEqual(len(frame),731)
+        self.assertEqual(int(frame.cnt.sum()),3292679)
+    def test_duplicate_dates_are_rejected(self):
+        frame=pd.read_csv(Path(__file__).parent/"data/day.csv")
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"bad.csv";pd.concat([frame,frame.iloc[:1]]).to_csv(p,index=False)
+            with self.assertRaisesRegex(ValueError,"once"):b.read_data(p)
+if __name__=="__main__":unittest.main()

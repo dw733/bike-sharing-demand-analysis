@@ -1,0 +1,134 @@
+{
+  "name": "BikeMaintenance",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ],
+    "tables": [
+      {
+        "name": "RentalDays",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeekdayCode",
+            "dataType": "int64",
+            "sourceColumn": "WeekdayCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weekday",
+            "dataType": "string",
+            "sourceColumn": "Weekday",
+            "summarizeBy": "none",
+            "sortByColumn": "WeekdayCode"
+          },
+          {
+            "name": "WorkingDay",
+            "dataType": "int64",
+            "sourceColumn": "WorkingDay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeatherCode",
+            "dataType": "int64",
+            "sourceColumn": "WeatherCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weather",
+            "dataType": "string",
+            "sourceColumn": "Weather",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rentals",
+            "dataType": "int64",
+            "sourceColumn": "Rentals",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "LowerDemandDay",
+            "dataType": "boolean",
+            "sourceColumn": "LowerDemandDay",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total rentals",
+            "expression": "SUM('RentalDays'[Rentals])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Observed days",
+            "expression": "COALESCE(COUNTROWS('RentalDays'), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average daily rentals",
+            "expression": "DIVIDE([Total rentals], [Observed days])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Lower-demand days",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('RentalDays'), 'RentalDays'[LowerDemandDay] = TRUE()), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Training low-demand threshold",
+            "expression": "2132.0",
+            "formatString": "#,0.0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "RentalDays",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/dw733/bike-sharing-demand-analysis/main/data/day.csv\"), [Delimiter=\",\", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"dteday\", type date}, {\"cnt\", Int64.Type}, {\"weekday\", Int64.Type}, {\"mnth\", Int64.Type}, {\"workingday\", Int64.Type}, {\"weathersit\", Int64.Type}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"dteday\",\"Date\"},{\"cnt\",\"Rentals\"},{\"weekday\",\"WeekdayCode\"},{\"mnth\",\"Month\"},{\"workingday\",\"WorkingDay\"},{\"weathersit\",\"WeatherCode\"}}),",
+                "    WithYear = Table.AddColumn(Renamed, \"Year\", each Date.Year([Date]), Int64.Type),",
+                "    WithWeekday = Table.AddColumn(WithYear, \"Weekday\", each {\"Sunday\",\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"}{[WeekdayCode]}, type text),",
+                "    WithWeather = Table.AddColumn(WithWeekday, \"Weather\", each {\"Clear / partly cloudy\",\"Mist / cloudy\",\"Light snow / rain\",\"Heavy weather\"}{[WeatherCode]-1}, type text),",
+                "    WithLow = Table.AddColumn(WithWeather, \"LowerDemandDay\", each [Rentals] <= 2132.0, type logical),",
+                "    Selected = Table.SelectColumns(WithLow, {\"Date\",\"Year\",\"Month\",\"WeekdayCode\",\"Weekday\",\"WorkingDay\",\"WeatherCode\",\"Weather\",\"Rentals\",\"LowerDemandDay\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

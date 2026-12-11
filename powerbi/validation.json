@@ -1,0 +1,8 @@
+{
+  "schema_checked_files": 15,
+  "visual_field_bindings": "passed",
+  "data_refresh": "Not executed in Power BI Desktop",
+  "native_open": "Not executed in Power BI Desktop",
+  "format": "PBIP + PBIR + TMSL",
+  "note": "Schema validation does not verify native rendering, Power Query execution or DAX evaluation."
+}

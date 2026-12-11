@@ -1,0 +1,1 @@
+Bike Sharing dataset: Fanaee-T, H. (2013). UCI Machine Learning Repository. DOI https://doi.org/10.24432/C5W894. Licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. The bundled day.csv is an unmodified snapshot of the UCI archive, retrieved December 9, 2026. Data describes Capital Bikeshare in the United States in 2011–2012.

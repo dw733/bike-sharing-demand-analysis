@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "weekday_counts",
+  "position": {
+    "x": 650,
+    "y": 340,
+    "z": 0,
+    "height": 510,
+    "width": 610,
+    "tabOrder": 340.065
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RentalDays"
+                    }
+                  },
+                  "Property": "Weekday"
+                }
+              },
+              "queryRef": "RentalDays.Weekday",
+              "nativeQueryRef": "Weekday",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RentalDays"
+                    }
+                  },
+                  "Property": "Observed days"
+                }
+              },
+              "queryRef": "RentalDays.Observed days",
+              "nativeQueryRef": "Observed days",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RentalDays"
+                    }
+                  },
+                  "Property": "Average daily rentals"
+                }
+              },
+              "queryRef": "RentalDays.Average daily rentals",
+              "nativeQueryRef": "Average daily rentals",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RentalDays"
+                    }
+                  },
+                  "Property": "Lower-demand days"
+                }
+              },
+              "queryRef": "RentalDays.Lower-demand days",
+              "nativeQueryRef": "Lower-demand days",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Keep the observation counts visible'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
