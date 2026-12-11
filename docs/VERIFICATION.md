@@ -4,7 +4,7 @@ Checked on December 11, 2026 with Python 3.12.
 
 ## Automated tests
 
-`python -m unittest -v`: **3 tests passed**.
+`python -m unittest -v`: **4 tests passed**.
 
 ## Run and interaction checks
 
@@ -14,3 +14,5 @@ Checked on December 11, 2026 with Python 3.12.
 - Native Power BI Desktop rendering, refresh and DAX evaluation were not performed. These checks require a Windows Desktop installation.
 
 Interface interactions were checked with a JavaScript DOM runtime against the actual pages and running APIs. This checks controls and application logic; it does not establish native browser layout or rendering.
+
+A dataset-byte check also verifies that the bundled CSV matches the recorded evidence hash. `.gitattributes` preserves the reference file without line-ending conversion.

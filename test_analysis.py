@@ -5,6 +5,16 @@ import unittest
 import pandas as pd
 spec=importlib.util.spec_from_file_location("bike_analysis",Path(__file__).with_name("analysis.py"));b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
 class BikeTests(unittest.TestCase):
+    def test_source_bytes_match_the_manifest_and_published_evidence(self):
+        import hashlib
+        import json
+        root = Path(__file__).parent
+        digest = hashlib.sha256((root / 'data/day.csv').read_bytes()).hexdigest()
+        manifest = json.loads((root / 'data/manifest.json').read_text())
+        evidence = json.loads((root / 'results/evidence.json').read_text())
+        self.assertEqual(digest, manifest['sha256'])
+        self.assertEqual(digest, evidence['source']['sha256'])
+
     def test_forecast_excludes_target_components(self):
         train=pd.DataFrame({"weekday":[1,1,2],"mnth":[1,2,1],"cnt":[10,20,30],"casual":[5,10,15],"registered":[5,10,15]})
         test=pd.DataFrame({"weekday":[1,2],"mnth":[1,2],"cnt":[999,999],"casual":[999,999],"registered":[999,999]})
