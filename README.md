@@ -2,6 +2,18 @@
 
 [![Project checks](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml)
 
+## The question, the finding, and what I would recommend
+
+A maintenance planner asked a simple question: which days are quiet enough to schedule lower-demand work without taking capacity away from riders? I rebuilt the analysis so the answer, its size, and its limits sit together.
+
+The calendar view answers it at the day level. Weekdays are the low-demand block, and a rolling previous-week baseline tracks demand better than any frozen calendar average, so a planner should re-check the week before a planned outage rather than trusting a figure fixed at the start of the year.
+
+**The recommendation that follows is deliberately narrow.** The threshold flags observed candidate days; confirming one needs site capacity data this dataset does not contain. Every average on the screen carries its observation count, and sparse subsets are labelled, so a reader can see when a percentage is resting on too few days to act on.
+
+**Caveat:** the data is Capital Bikeshare in the United States, 2011–2012, not Durham Region. It demonstrates the method; a local version needs a local dataset.
+
+## What the project contains
+
 I rebuilt the daily bike-demand analysis so someone can reproduce the metrics and inspect their denominators. The maintenance screen keeps filters, observation counts and simple forecast baselines visible.
 
 The data is **Capital Bikeshare in the United States, 2011–2012**, not Durham Region. Its 731 daily records are bundled with provenance and CC BY 4.0 attribution.
@@ -31,7 +43,7 @@ The original PBIX was not available. I reconstructed an editable project with ex
 
 [Open BikeMaintenance.pbip](powerbi/BikeMaintenance.pbip) · [Power Query](powerbi/RentalDays.m) · [DAX measures](powerbi/Measures.dax) · [Setup and validation](powerbi/README.md)
 
-The PBIR JSON and field bindings are schema-checked. Native Power BI Desktop rendering, refresh and DAX execution still need a Windows Desktop check; the HTML report and Python analysis have been run. This is a reconstruction, not a recovered original PBIX.
+The PBIR JSON and field bindings pass Microsoft-schema validation, and the visual fields are checked against the model. I built and validated the source definitions; I have not yet opened the project in Power BI Desktop on Windows, so native rendering, refresh and DAX execution are unverified. The HTML report and Python analysis have been run. This is a reconstruction, not a recovered original PBIX.
 
 ## What a maintenance view can conclude
 
