@@ -12,11 +12,9 @@ The calendar view answers it at the day level. Weekdays are the low-demand block
 
 **Caveat:** the data is Capital Bikeshare in the United States, 2011–2012, not Durham Region. It demonstrates the method; a local version needs a local dataset.
 
-## What the project contains
+The reproducible report uses 731 daily records, bundled with provenance and CC BY 4.0 attribution.
 
-I rebuilt the daily bike-demand analysis so someone can reproduce the metrics and inspect their denominators. The maintenance screen keeps filters, observation counts and simple forecast baselines visible.
-
-The data is **Capital Bikeshare in the United States, 2011–2012**, not Durham Region. Its 731 daily records are bundled with provenance and CC BY 4.0 attribution.
+**Power BI status:** editable source definitions have passed schema and field-binding checks. Power BI Desktop rendering, refresh and DAX execution remain unverified. The HTML report and Python analysis have been run.
 
 ## Explore the working report
 
