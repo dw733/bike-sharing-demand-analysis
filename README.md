@@ -1,6 +1,8 @@
 # Bike-Sharing Demand Analysis
 
-This project began as coursework. The current independent portfolio revision was developed with help from AI coding agents. I’m continuing to review that revision while learning and applying demand analysis, reporting and Power BI.
+This project began as coursework. The current version is an independent portfolio revision.
+
+AI assistance.
 
 [![Project checks](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml)
 
@@ -50,7 +52,5 @@ The PBIR JSON and field bindings pass Microsoft-schema validation, and the visua
 The lower-demand threshold is fixed from the 2011 training-year 25th percentile. It highlights observed candidate days; it does not identify an intra-day maintenance window, prove a weather effect or guarantee future demand. A local version would require an actual local dataset.
 
 The original [dashboard SVG](dashboard.svg) is retained as a historical coursework visual. New claims come from the reproducible pipeline.
-
-The later portfolio revision and its documentation used AI assistance.
 
 [Verification record](docs/VERIFICATION.md) · [Code walkthrough](docs/INTERVIEW_GUIDE.md)
