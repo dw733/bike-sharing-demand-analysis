@@ -1,6 +1,6 @@
 # Bike-Sharing Demand Analysis
 
-Coursework-based learning project with assisted development. I’m continuing to review the implementation while learning and applying demand analysis, reporting and Power BI.
+Coursework-based learning project developed with help from AI coding agents. I’m continuing to review the implementation while learning and applying demand analysis, reporting and Power BI.
 
 [![Project checks](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml)
 
