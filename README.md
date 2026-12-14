@@ -1,6 +1,6 @@
 # Bike-Sharing Demand Analysis
 
-Coursework-based learning project developed with help from AI coding agents. I’m continuing to review the implementation while learning and applying demand analysis, reporting and Power BI.
+This project began as coursework. The current independent portfolio revision was developed with help from AI coding agents. I’m continuing to review that revision while learning and applying demand analysis, reporting and Power BI.
 
 [![Project checks](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml)
 
@@ -51,6 +51,6 @@ The lower-demand threshold is fixed from the 2011 training-year 25th percentile.
 
 The original [dashboard SVG](dashboard.svg) is retained as a historical coursework visual. New claims come from the reproducible pipeline.
 
-Implementation and documentation used AI assistance.
+The later portfolio revision and its documentation used AI assistance.
 
 [Verification record](docs/VERIFICATION.md) · [Code walkthrough](docs/INTERVIEW_GUIDE.md)
