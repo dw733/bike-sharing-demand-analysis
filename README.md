@@ -2,7 +2,7 @@
 
 This project began as coursework. The current version is an independent portfolio revision.
 
-AI assistance.
+I used AI assistance when I ran into problems or gaps in my knowledge.
 
 [![Project checks](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml)
 
