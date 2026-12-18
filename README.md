@@ -1,8 +1,12 @@
-# Bike-Sharing Demand Analysis
+# Bike-sharing demand analysis
 
-I started this project in class and continued developing it for my portfolio.
+**Sunday had the lowest average daily rentals (4,229).** Across 731 days, Monday through Friday averaged 4,551 rentals compared with 4,390 on weekends. Sunday at 5 a.m. averaged 8.69 rentals across 98 observed Sundays. That makes it a candidate for a local capacity check.
 
-I used AI assistance when I ran into problems or gaps in my knowledge.
+[Download the interactive demo](https://github.com/dw733/bike-sharing-demand-analysis/raw/refs/heads/main/explore.html) · Open the saved HTML file in a browser.
+
+![Bike-sharing demand analysis interactive preview](preview.png)
+
+Run `python hourly.py` to download and verify the UCI archive and rebuild the [hourly table](hourly.json). SQLite reconciles all 17,379 observations against daily totals and ranks the hours within each weekday. Missing hours are excluded. The data describes Capital Bikeshare in 2011–12.
 
 [![Project checks](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/bike-sharing-demand-analysis/actions/workflows/tests.yml)
 
@@ -10,7 +14,7 @@ I used AI assistance when I ran into problems or gaps in my knowledge.
 
 The analysis explores a maintenance-planning question: which days are quiet enough to schedule lower-demand work without taking capacity away from riders? The revised analysis presents the answer, its size, and its limits together.
 
-The calendar view answers it at the day level. Weekdays are the low-demand block, and a rolling previous-week baseline tracks demand better than any frozen calendar average, so a planner should re-check the week before a planned outage rather than trusting a figure fixed at the start of the year.
+The calendar view answers it at the day level. A rolling previous-week baseline tracks demand better than any frozen calendar average, so a planner should re-check the week before a planned outage rather than trusting a figure fixed at the start of the year.
 
 **The recommendation that follows is deliberately narrow.** The threshold flags observed candidate days; confirming one needs site capacity data this dataset does not contain. Every average on the screen carries its observation count, and sparse subsets are labelled, so a reader can see when a percentage is resting on too few days to act on.
 
@@ -54,3 +58,5 @@ The lower-demand threshold is fixed from the 2011 training-year 25th percentile.
 The original [dashboard SVG](dashboard.svg) is retained as a historical coursework visual. New claims come from the reproducible pipeline.
 
 [Verification record](docs/VERIFICATION.md) · [Code walkthrough](docs/INTERVIEW_GUIDE.md)
+
+Coursework with a personal extension. AI assistance used for development and documentation.
