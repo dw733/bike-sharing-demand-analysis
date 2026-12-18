@@ -2,7 +2,7 @@
 
 **Sunday had the lowest average daily rentals (4,229).** Across 731 days, Monday through Friday averaged 4,551 rentals compared with 4,390 on weekends. Sunday at 5 a.m. averaged 8.69 rentals across 98 observed Sundays. That makes it a candidate for a local capacity check.
 
-[Download the interactive demo](https://github.com/dw733/bike-sharing-demand-analysis/raw/refs/heads/main/explore.html) · Open the saved HTML file in a browser.
+[**Compare hourly rentals**](https://dw733.github.io/applied-data-science-portfolio/bikes.html) · [Download HTML](https://github.com/dw733/bike-sharing-demand-analysis/raw/refs/heads/main/explore.html)
 
 ![Bike-sharing demand analysis interactive preview](preview.png)
 
